@@ -1,0 +1,51 @@
+# FIREFLY example configuration. Every script reads this file (--config) and, with --quick,
+# applies the overrides under `quick:` and writes to <output_dir>/quick instead.
+
+output_dir: output
+seed: 42
+
+data:                       # stage 1 (docs/01_data_and_task.md)
+  image_size: 64            # images are image_size x image_size pixels
+  n_background: 40000       # nominal class: straight tracks
+  n_shower: 10000           # anomaly A: half is used for outlier exposure, half is held out
+  n_vertex: 5000            # anomaly B: never used in training
+  pixel_threshold: 50.0     # raw charge below this is set to zero
+  min_hits: 20              # images with fewer non-zero pixels are dropped
+  test_split: 0.20          # of the background images
+  val_split: 0.15           # of the remaining background images
+  oe_val_split: 0.15        # of the outlier-exposure half of anomaly A
+
+teacher:                    # stage 2 (docs/02_teacher.md)
+  epochs: 100
+  patience: 15              # early stopping on the validation loss
+  batch: 512
+  oe_batch: 128
+  lr: 1.0e-3
+  oe_lambda: 0.5            # weight of the outlier-exposure term
+  oe_margin: 0.05           # reconstruction error the Teacher is pushed to exceed on outliers
+
+student:                    # stage 4 (docs/04_student.md)
+  width: 1.0                # 1.0 = Student-S of the paper, 1.5 = Student-L
+
+distill:                    # stage 3 (docs/03_distillation.md)
+  epochs: 300
+  batch: 1024
+  lr: 3.0e-3                # cosine decay to 1% of this value
+  oe_frac: 0.25             # fraction of outlier-exposure images in each batch
+  tail_gamma: 0.5           # per-image loss weight (y / <y>)^gamma
+  overlay_p: 0.3            # probability of overlaying a second image
+  y_scale: 100.0            # target y = ln(1 + y_scale * s_T)
+
+hls:                        # stage 5 (docs/05_firmware.md)
+  backend: Vitis
+  part: xcu250-figd2104-2L-e
+  board: alveo-u250
+  reuse: mix8c2             # mix8c2 (Student-S) or mix8c2r4 (Student-L)
+  wide_results: true        # wider, rounding types for the pooling results and the output
+  n_csim: 500               # images per sample run through the bit-accurate C simulation
+
+quick:                      # overrides for a smoke test (under a minute, CPU or GPU)
+  data: {n_background: 3000, n_shower: 1000, n_vertex: 500}
+  teacher: {epochs: 3}
+  distill: {epochs: 4}
+  hls: {n_csim: 50}
