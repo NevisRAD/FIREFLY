@@ -19,9 +19,8 @@ The released hls4ml used by the example has the `Vitis` backend, which writes th
 Vitis HLS project. Running on an Alveo card also needs a kernel wrapper, a card configuration and
 a host application. The `VitisAccelerator` backend of the fork writes these.
 
-As of 2026-12-18 the `firefly` branch on GitHub needs one more fix for `io_stream` projects, in
-`hls4ml/writer/vitis_accelerator_writer.py` (the input dimensions are read with
-`dims = [str(d) for d in inp.shape]`). Without it, writing the project fails.
+Use commit `5435723` of the `firefly` branch or later. Earlier commits fail to write `io_stream`
+projects.
 
 ## Steps
 
@@ -34,8 +33,9 @@ the installed platforms), set `backend: VitisAccelerator` in `config.yaml`, and 
     source <Vitis>/2023.1/settings64.sh
     python scripts/04_convert_hls.py
 
-Checked for the toy Student on our FPGA server, where the fork is installed from a checkout that
-includes the fix above: the project is written and the C simulation agrees with QKeras as in
+Checked for the toy Student on our FPGA server with a checkout of the fork at commit `5435723`
+(not with the `pip install` line above): the project is written and the C simulation agrees with
+QKeras as in
 [docs/05_firmware.md](../docs/05_firmware.md). In addition to the files of the
 `Vitis` backend, `output/hls/project/` then contains:
 
