@@ -52,7 +52,7 @@ describe what the pipeline is designed for and have not been tested.
 | Student | same topology; dense layer and batch normalization as separate layers | batch normalization folded into the quantized dense layer (`QDenseBatchnorm`) |
 | hls4ml | released version, `Vitis` backend | [NevisRAD/hls4ml](https://github.com/NevisRAD/hls4ml), branch `firefly` (`VitisAccelerator` backend) |
 | Stops at | bit-accurate C simulation | kernel running on an Alveo U250 |
-| Code | here | [seokjuchung/E2E4RAD](https://github.com/seokjuchung/E2E4RAD) |
+| Code | here | [NevisRAD/E2E4RAD](https://github.com/NevisRAD/E2E4RAD) |
 
 The toy exists so that every step can be run in minutes without downloading data. Its numbers say
 nothing about a real detector.

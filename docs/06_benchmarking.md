@@ -121,7 +121,7 @@ the paper obtained them:
 
 The platforms differ, so these numbers characterize each deployment. They are not a like-for-like
 comparison. The paper's scripts are in
-[E2E4RAD `documents/v2/`](https://github.com/seokjuchung/E2E4RAD/tree/main/documents/v2)
+[E2E4RAD `documents/v2/`](https://github.com/NevisRAD/E2E4RAD/tree/main/documents/v2)
 (`measure_latency_v2.py`, `measure_power_v2.py`).
 
 For orientation, the paper's Student-S (1,614 parameters, the same topology as here) uses 11% of

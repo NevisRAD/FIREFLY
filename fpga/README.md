@@ -3,7 +3,7 @@
 **Status: none of the commands on this page were run for the toy model.** They are the steps that
 produced the results in the paper for an Alveo U250, with the paths made generic. The paper's own
 scripts and configurations are in
-[E2E4RAD `ubOpenV2/notebook/fpga_cost/`](https://github.com/seokjuchung/E2E4RAD/tree/main/ubOpenV2/notebook/fpga_cost).
+[E2E4RAD `ubOpenV2/notebook/fpga_cost/`](https://github.com/NevisRAD/E2E4RAD/tree/main/ubOpenV2/notebook/fpga_cost).
 One step was checked for the toy Student: generating the Alveo project in step 1 (see there).
 
 ## Requirements

@@ -13,7 +13,7 @@ download or FPGA tools.
   Imaging Detectors and Example Application on LArTPC Open Data*, S. Chung and G. Karagiorgi
   (reference to be added). The stage pages follow its Appendix A.
 - Code and results of the paper (MicroBooNE open data, Alveo U250):
-  [seokjuchung/E2E4RAD](https://github.com/seokjuchung/E2E4RAD).
+  [NevisRAD/E2E4RAD](https://github.com/NevisRAD/E2E4RAD).
 
 ![The FIREFLY pipeline](docs/img/pipeline.png)
 
@@ -34,7 +34,7 @@ with [docs/00_overview.md](docs/00_overview.md); to apply the pipeline to your o
 
 ## Quick start
 
-    git clone git@github.com:seokjuchung/FIREFLY.git
+    git clone https://github.com/NevisRAD/FIREFLY.git
     cd FIREFLY
     conda env create -f environment.yml
     conda activate firefly
@@ -85,7 +85,7 @@ paper.
 
 ## Differences from the paper
 
-| | This repository | Paper ([E2E4RAD](https://github.com/seokjuchung/E2E4RAD)) |
+| | This repository | Paper ([E2E4RAD](https://github.com/NevisRAD/E2E4RAD)) |
 |---|---|---|
 | Data | toy images | MicroBooNE open data |
 | Teacher training | alone | jointly with an auxiliary Student (co-learning) |
